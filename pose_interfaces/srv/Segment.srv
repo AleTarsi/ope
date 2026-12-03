@@ -1,0 +1,8 @@
+geometry_msgs/TransformStamped      w_h_c           # camera pose in world frame
+string                              target_object   # target object for detector
+sensor_msgs/Image                   rgb             # rgb image
+sensor_msgs/Image                   depth           # depth image
+---
+bool                                success         # indicate successful run of triggered service
+sensor_msgs/Image                   mask            # mask resulting from the detection
+geometry_msgs/Point                 w_obj_center    # center of the segmented object in the world frame

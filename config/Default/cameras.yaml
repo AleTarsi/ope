@@ -1,0 +1,20 @@
+rs_d435i:
+  name: rs_d435i
+  rgb_resolution: [640, 480]
+  depth_resolution: [640, 480]
+  output_resolution: [640, 480]
+  depth_scale: 1.0
+  optimal_sensor_distance: 0.4  # in meters
+  intrinsics:
+    640x480:
+      # PPX:          338.0546875
+      # PPY:        	247.682327270508
+      # Fx:         	606.155029296875
+      # Fy:         	605.687072753906
+      camera_matrix: [[606.155029296875, 0.0, 338.0546875], [0.0, 
+            605.687072753906, 247.682327270508], [0.0, 0.0, 1.0]]
+      dist_coeffs: [[0.0, 0.0, 0.0, 0.0, 0.0]]
+  extrinsics:
+    parent_frame: tool
+    tool_t_camera: [0.054212, 0.075, -0.0175]
+    tool_q_camera: [0.0, 0.7071068, 0.0, 0.7071068]

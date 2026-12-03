@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sam6d"
+version = "0.1.0"
+description = "SAM-6D / SAM3 segmentation and pose estimation wrappers"
+requires-python = ">=3.10"
+# Dependencies are managed by pixi (see pixi.toml).
+
+[tool.setuptools]
+# Only the wrapper package: SAM-6D/, sam3/ and assets/ are not part of it.
+packages = ["sam6d"]

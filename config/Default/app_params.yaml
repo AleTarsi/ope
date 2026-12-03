@@ -1,0 +1,9 @@
+# Camera
+camera_id: rs_d435i
+
+# OPE
+target_object: ["mug"] # ["mug", "banana"]
+ope: "sam6d" # ["sam6d"]
+segment_model: "sam3"
+segm_score_thresh: 0.4
+pose_score_thresh: 0.2

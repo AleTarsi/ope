@@ -1,0 +1,14 @@
+build*/
+log/
+install*/
+*.zip
+__pycache__*/
+SAM-6D*/
+sam3*/
+.vscode/
+local_data*/
+*.egg-info/
+.pixi/
+# model weights: the folder is kept, the files are downloaded (see README)
+sam6d/checkpoints/*
+!sam6d/checkpoints/.gitkeep
