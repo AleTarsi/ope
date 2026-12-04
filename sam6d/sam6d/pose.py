@@ -13,7 +13,6 @@ import numpy as np
 import torch
 import torchvision.transforms as transforms
 import trimesh
-# launching w/ python or w/ ros2
 from sam6d.pose_utils import draw_detections, label_to_color, get_bbox, get_point_cloud_from_depth, get_resize_rgb_choose
 
 from run_inference_custom import get_templates
@@ -68,7 +67,7 @@ class PoseEstimator:
         
         self.model = model
         
-        # You would only need this later
+        # From here on, only the test dataset settings are needed (templates, point sampling)
         self.cfg = self.cfg.test_dataset
     
     def _load_templates(self, label):
@@ -209,7 +208,6 @@ class PoseEstimator:
         input_data, detections = self._get_test_data(preds, label, rgb, depth, camera_info)
         ninstance = input_data['pts'].size(0)
 
-        # Speed up at inference time wrt torch.no_grad(), but it is not working
         with torch.no_grad(): 
             input_data['dense_po'] = self.objects_data[label]["pts"].repeat(ninstance, 1, 1)
             input_data["dense_fo"] = self.objects_data[label]["feat"].repeat(ninstance, 1, 1)

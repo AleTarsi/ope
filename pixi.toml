@@ -11,7 +11,7 @@ platforms = ["linux-64"]
 [tasks]
 # Clone SAM-6D / SAM3 and download checkpoints. Components: sam3 (default), pose, all.
 #   pixi run setup            pixi run setup sam3 pose
-setup = { cmd = "bash scripts/setup_models.sh", description = "Download third-party code and model checkpoints (default: sam3)" }
+setup = { cmd = "bash scripts/setup_models.sh", description = "Download third-party code" }
 
 [activation]
 # Environment variables needed by the repo: see env.sh
@@ -19,14 +19,13 @@ scripts = ["env.sh"]
 
 [dependencies]
 python = "3.11.*"
-setuptools = ">=79, <81"  # same bound as the pypi requirement below; >=81 drops pkg_resources, which SAM3 imports
+setuptools = ">=79, <81"  # >=81 drops pkg_resources, which SAM3 imports. Conda only: it also satisfies the pypi packages
 ninja = ">=1.13.2,<2"
 
 [pypi-dependencies]
 # This repo's own packages, installed in editable mode
 ope = { path = "ope", editable = true }
 sam6d = { path = "sam6d", editable = true }
-setuptools = ">=79, <81"
 trimesh = ">=4.12.2, <5"
 gdown = ">=5.2.2, <7"
 
@@ -36,14 +35,14 @@ gdown = ">=5.2.2, <7"
 ############### SAM3: text-prompted segmentation ###############
 
 [feature.sam3.dependencies]
-cuda-toolkit = "12.8.*"  # must match the CUDA version of the torch wheels (cu128) to compile pointnet2
 numpy = ">=1.26, <2"  # SAM3 and SAM-6D require numpy 1.x
-pillow = "*"  #
-libopencv = { version = "*", build = "qt6*" }  # from conda (also provides cv2): ros-humble-cv-bridge needs conda OpenCV and all envs share one solve group. qt6 = GUI build for cv2.imshow; the solver once picked the headless one
+pillow = "*"
+libopencv = { version = "*", build = "qt6*" }  # from conda (also provides cv2): ros-humble-cv-bridge needs conda OpenCV and all envs share one solve group. qt6 = GUI build for cv2.imshow; without the build pin the solver may pick the headless one
+qt6-wayland = "*"  # Qt Wayland platform plugin: without it Qt falls back to xcb, which segfaults in cv2.imshow because decord's bundled libxcb gets used
 
 [feature.sam3.pypi-dependencies]
 decord = ">=0.6.0, <0.7"
-psutil = "*"  # imported by sam3 (sam3_video_predictor), not declared by it; came from jupyter before
+psutil = "*"  # imported by sam3 (sam3_video_predictor), not declared by it
 matplotlib = ">=3.10.8, <4"
 pycocotools = ">=2.0.11, <3"
 opencv-python = ">=4.11.0, <5"  # satisfied by conda libopencv (see sam3 dependencies), not installed from PyPI
@@ -67,15 +66,15 @@ test_sam3 = { cmd = "python sam6d/tests/test_sam3.py", description = "Segment th
 
 [feature.sam6d.dependencies]
 pip = "*"
+# Only to compile pointnet2 (SAM3 runs on the CUDA libraries of the torch wheels). Major version must equal torch's CUDA:
+# torch 2.10 from PyPI = cu128 (a minor mismatch only warns, 13.x fails). Also brings gcc/gxx for nvcc.
+cuda-toolkit = "12.8.*"
 
 [feature.sam6d.pypi-dependencies]
-trimesh = ">=4.11.1, <5"
+# trimesh (default), hydra-core, ruamel-yaml, pytorch-lightning (sam3) are also used: every env with sam6d includes sam3
 gorilla-core = ">=0.2.7.8, <0.3"
-six = "*"  # imported by gorilla-core (gorilla/core/misc.py) but not declared by it; came from the old ROS feature before
-hydra-core = ">=1.3.2, <2"
+six = "*"  # imported by gorilla-core (gorilla/core/misc.py) but not declared by it
 distinctipy = ">=1.3.4, <2"
-ruamel-yaml = ">=0.19.1, <0.20"
-pytorch-lightning = ">=2.0.0, <3"
 dill = ">=0.4.1, <0.5"
 blenderproc = ">=2.8.0, <3"  # renders the object templates on first use
 

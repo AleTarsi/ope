@@ -67,7 +67,7 @@ class SAM3_interface():
             "scores": scores,
         }
         
-        # Required to adhere to the expected format given by FAST-SAM
+        # Format expected by the SAM-6D detections: float masks of shape (N, H, W)
         mask_data["masks"] = mask_data["masks"].squeeze(1)
         mask_data["masks"] = mask_data["masks"].float()
         

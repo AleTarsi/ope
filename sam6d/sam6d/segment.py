@@ -19,7 +19,6 @@ import torchvision.transforms as T
 from skimage.feature import canny
 from skimage.morphology import binary_dilation
 
-# is project tools available?
 from ope.paths import SAM6D_DIR, CAD_DIR
 from ope.utils import dotdict
 from ope.utils import mkcool
@@ -34,7 +33,6 @@ LOCAL_CONFIG_DIR = os.path.join(SAM6D_DIR, "config")
 LOCAL_DATA_DIR = os.path.join(SAM6D_DIR, "local_data")
 
 
-# print the path of utils folder
 from utils.poses.pose_utils import get_obj_poses_from_template_level, load_index_level_in_level2
 from utils.bbox_utils import CropResizePad
 from model.utils import Detections, convert_npz_to_json
