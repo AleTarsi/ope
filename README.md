@@ -100,13 +100,6 @@ pixi run -e ope-ros run_ope            # ros2 launch ope ope.launch.py
 
 [ope/launch/ope.launch.py](ope/launch/ope.launch.py) starts `srv_ope.py`, which provides `/pose_estimation`,
 `/segment`, `/ope/load_model` and `/ope/unload_model`. The service types are in [pose_interfaces/](pose_interfaces/).
-To load another configuration:
-
-```bash
-pixi shell -e ope-ros
-source install/setup.bash
-ros2 launch ope ope.launch.py
-```
 
 
 ## Add your own object
