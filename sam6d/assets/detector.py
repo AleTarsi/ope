@@ -1,3 +1,5 @@
+# Adapted from SAM-6D (https://github.com/JiehongLin/SAM-6D), Instance_Segmentation_Model/model/detector.py,
+# itself based on CNOS. MIT License, Copyright (c) 2023 Van Nguyen Nguyen: see THIRD_PARTY_NOTICES.md.
 import torch
 import torchvision.transforms as T
 from tqdm import tqdm

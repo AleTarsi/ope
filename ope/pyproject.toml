@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,7 @@ name = "ope"
 version = "0.1.0"
 description = "Object pose estimation: shared paths, configuration and utilities"
 requires-python = ">=3.10"
+license = "Apache-2.0"  # SPDX expression: needs setuptools >= 77
 # Dependencies are managed by pixi (see pixi.toml).
 
 [tool.setuptools]

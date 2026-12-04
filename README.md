@@ -172,3 +172,10 @@ The `ope` and `sam6d` packages are installed in editable mode, so code changes a
 
 OPE builds on [SAM-6D](https://github.com/JiehongLin/SAM-6D), [SAM3](https://github.com/facebookresearch/sam3)
 and [DINOv2](https://github.com/facebookresearch/dinov2); their code and weights keep their own licenses.
+
+## License
+
+The code of this repository is released under the [Apache License 2.0](LICENSE).
+A few files adapted from SAM-6D keep their MIT license, and the models downloaded by `pixi run setup`
+(SAM3, SAM-6D, DINOv2) are under their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+In particular, SAM3 is under the SAM License, which restricts some uses and requires acknowledging SAM3 in publications.

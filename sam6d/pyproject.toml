@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,7 @@ name = "sam6d"
 version = "0.1.0"
 description = "SAM-6D / SAM3 segmentation and pose estimation wrappers"
 requires-python = ">=3.10"
+license = "Apache-2.0"  # SPDX expression: needs setuptools >= 77
 # Dependencies are managed by pixi (see pixi.toml).
 
 [tool.setuptools]
