@@ -146,7 +146,7 @@ The `ope` and `sam6d` packages are installed in editable mode, so code changes a
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `SETUP_NAME` | `Default` | which `config/<setup>/` to load. Choose it with `OPE_SETUP=<name>`; a missing folder is created as a copy of `config/Default` |
+| `SETUP_NAME` | `Default` | which `config/<setup>/` to load. Choose it with `SETUP_NAME=<name>`; a missing folder is created as a copy of `config/Default` |
 | `CAD_DIR` | `assets/models` | folder with the object meshes |
 | `POSE_ESTIMATION_PATH` | repository root | base for every path in [ope/ope/paths.py](ope/ope/paths.py) |
 | `OPE_DIR`, `SAM6D_DIR` | `ope/`, `sam6d/` | package folders |
@@ -164,7 +164,7 @@ The `ope` and `sam6d` packages are installed in editable mode, so code changes a
 | `sam6d/tests/` | `test_sam3.py`, `test_pose.py` |
 | `sam6d/assets/` | patches applied to SAM-6D by the setup script |
 | `pose_interfaces/` | ROS 2 service definitions |
-| `assets/` | example meshes (`models/`), RGB-D images (`rgbd/`), gripper archive (`qd_archives/`) and the teaser |
+| `assets/` | example meshes (`models/`), RGB-D images (`rgbd/`), and the teaser |
 | `config/Default/` | application and camera parameters |
 | `scripts/setup_models.sh` | the `setup` task |
 

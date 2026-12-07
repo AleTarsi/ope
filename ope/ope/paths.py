@@ -28,7 +28,6 @@ if not os.path.exists(CONFIG_DIR):
 # ASSETS (object models, grasp archives, example images)
 ASSETS_DIR = os.path.join(ROOT_DIR, "assets")
 CAD_DIR = _require_env("CAD_DIR")
-QD_ARCHIVE_DIR = os.path.join(ASSETS_DIR, "qd_archives")
 RGBD_DIR = os.path.join(ASSETS_DIR, "rgbd")
 
 # MODULES

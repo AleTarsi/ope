@@ -7,8 +7,8 @@
 export POSE_ESTIMATION_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Configuration setup to load from config/<SETUP_NAME>/ (copied from config/Default if missing).
-# Choose it with OPE_SETUP (e.g. `OPE_SETUP=my_lab pixi run ...`); a SETUP_NAME already in your shell is ignored.
-export SETUP_NAME="${OPE_SETUP:-Default}"
+# Choose it with SETUP_NAME (e.g. `SETUP_NAME=my_lab pixi run ...`); a SETUP_NAME already in your shell is ignored.
+export SETUP_NAME="${SETUP_NAME:-Default}"
 
 # Package folders.
 export OPE_DIR="$POSE_ESTIMATION_PATH/ope"
