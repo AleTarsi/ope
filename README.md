@@ -101,6 +101,13 @@ pixi run -e ope-ros run_ope            # ros2 launch ope ope.launch.py
 [ope/launch/ope.launch.py](ope/launch/ope.launch.py) starts `srv_ope.py`, which provides `/pose_estimation`,
 `/segment`, `/ope/load_model` and `/ope/unload_model`. The service types are in [pose_interfaces/](pose_interfaces/).
 
+With the service running, call it from another terminal with [scripts/ope_client.py](scripts/ope_client.py):
+
+```bash
+pixi run -e ope-ros call_ope                       # /pose_estimation on the example mug
+pixi run -e ope-ros call_ope --service segment     # /segment on the example mug
+```
+
 
 ## Add your own object
 

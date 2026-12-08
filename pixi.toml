@@ -96,6 +96,7 @@ compilers = "*"  # C/C++ compilers for the generated pose_interfaces code (cmake
 clean_ros = { cmd = "rm -rf build install log", cwd = ".", description = "Delete the colcon build, install and log folders (undo build_ros)" }
 build_ros = { cmd = "colcon build --packages-select pose_interfaces ope sam6d", depends-on = ["build_pointnet2"], description = "Build the ROS 2 packages (pose_interfaces, ope, sam6d)" }
 run_ope = { cmd = "bash -c 'source ${PIXI_PROJECT_ROOT}/install/setup.bash && ros2 launch ope ope.launch.py'", description = "Start the pose estimation service via ope/launch/ope.launch.py (after build_ros)" }
+call_ope = { cmd = "bash -c 'source ${PIXI_PROJECT_ROOT}/install/setup.bash && python ${PIXI_PROJECT_ROOT}/scripts/ope_client.py \"$@\"' --", description = "Call the running service (run_ope) with the example mug, see scripts/ope_client.py" }
 
 
 [environments]
