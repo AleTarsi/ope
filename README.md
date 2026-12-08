@@ -127,7 +127,8 @@ pixi run call_ope --service segment     # /segment on the example mug
    Set your camera in `config/<setup>/cameras.yaml` (see [Configuration](#configuration)).
 
 `assets/models/` ships two examples, `mug` and `earmuffs`. The pipeline only reads the `.ply`; the other files
-(URDF, collision parts, `_info.yaml`) are there for simulation.
+(URDF, collision parts, `_info.yaml`) are there for simulation. To generate them for a new mesh, run
+`pixi run -e ope-sam6 add_object <name>` (see [assets/models/README.md](assets/models/README.md)).
 
 
 
