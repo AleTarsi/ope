@@ -17,4 +17,4 @@ rs_d435i:
   extrinsics:
     parent_frame: tool
     tool_t_camera: [0.054212, 0.075, -0.0175]
-    tool_q_camera: [0.0, 0.7071068, 0.0, 0.7071068]
+    tool_q_camera: [0.0, 0.7071068, 0.0, 0.7071068] # HERE 
