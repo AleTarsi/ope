@@ -94,8 +94,8 @@ c_H_objs, labels, scores, pose_img, segm_img = ope.pose_inference(rgb, depth, TA
 The `ope-ros` environment adds ROS 2 Humble and a service node:
 
 ```bash
-pixi run -e ope-ros build_ros          # colcon build of pose_interfaces, ope and sam6d (compiles pointnet2 first if needed)
-pixi run -e ope-ros run_ope            # ros2 launch ope ope.launch.py
+pixi run build_ros          # colcon build of pose_interfaces, ope and sam6d (compiles pointnet2 first if needed)
+pixi run run_ope            # ros2 launch ope ope.launch.py
 ```
 
 [ope/launch/ope.launch.py](ope/launch/ope.launch.py) starts `srv_ope.py`, which provides `/pose_estimation`,
@@ -104,8 +104,8 @@ pixi run -e ope-ros run_ope            # ros2 launch ope ope.launch.py
 With the service running, call it from another terminal with [scripts/ope_client.py](scripts/ope_client.py):
 
 ```bash
-pixi run -e ope-ros call_ope                       # /pose_estimation on the example mug
-pixi run -e ope-ros call_ope --service segment     # /segment on the example mug
+pixi run call_ope                       # /pose_estimation on the example mug
+pixi run call_ope --service segment     # /segment on the example mug
 ```
 
 
