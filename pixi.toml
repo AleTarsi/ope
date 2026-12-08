@@ -103,3 +103,9 @@ default = { solve-group = "default" }
 ope-sam3 = { features = ["sam3"], solve-group = "default" }
 ope-sam6 = { features = ["sam3", "sam6d"], solve-group = "default" }
 ope-ros = { features = ["sam3", "sam6d", "ros"], solve-group = "default" }
+
+[activation.env]
+PYTHONNOUSERSITE = "1"
+
+[feature.sam3.activation.env]
+LD_PRELOAD = "/usr/lib/x86_64-linux-gnu/libxcb.so.1"
