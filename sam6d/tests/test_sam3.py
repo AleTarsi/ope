@@ -21,6 +21,7 @@ def main(target_object: str, rgb_path: str, depth_path: str, output_dir: str, sh
     segm_model = SAM6D._init_segm_model(segment_model_name="sam3", target_objects=[target_object])
 
     camera_params = get_camera_params()
+    breakpoint()  # Debugging line, can be removed in production
     camera_info = {
         "camera_matrix": camera_params["camera_matrix"].tolist(),
         "dist_coeffs": camera_params["dist_coeffs"].tolist(),
