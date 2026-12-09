@@ -90,6 +90,7 @@ add_object = { cmd = "python assets/models/utils.py", description = "Prepare ass
 [feature.ros.dependencies]
 ros-humble-ros-base = "*"
 ros-humble-cv-bridge = "*"
+ros-humble-rmw-cyclonedds-cpp = "*"  # RMW_IMPLEMENTATION set in env.sh
 empy = "3.3.*"  # ROS Humble code generators (rosidl) do not support empy 4
 colcon-common-extensions = ">=0.3.0,<0.4"
 compilers = "*"  # C/C++ compilers for the generated pose_interfaces code (cmake comes with ROS, colcon builds with ninja)

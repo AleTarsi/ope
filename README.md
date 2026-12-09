@@ -108,6 +108,11 @@ pixi run call_ope                       # /pose_estimation on the example mug
 pixi run call_ope --service segment     # /segment on the example mug
 ```
 
+[env.sh](env.sh) sets `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp` and `ROS_DOMAIN_ID=42`. A node outside pixi (camera
+driver, robot, a `ros2` CLI in another terminal) sees the services only if it uses the same values, e.g.
+`export ROS_DOMAIN_ID=42 RMW_IMPLEMENTATION=rmw_cyclonedds_cpp`. To use another domain, set it in your shell or
+inline: `ROS_DOMAIN_ID=0 pixi run run_ope`.
+
 
 ## Add your own object
 

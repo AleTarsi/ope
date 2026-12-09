@@ -16,3 +16,8 @@ export SAM6D_DIR="$POSE_ESTIMATION_PATH/sam6d"
 
 # Folder with the object models (<name>/<name>.ply, <name>_info.yaml, ...).
 export CAD_DIR="${CAD_DIR:-$POSE_ESTIMATION_PATH/assets/models}"
+
+# ROS 2 middleware and domain. Every node that talks to the service must use the same values.
+# A value already set in your shell, or given inline (`ROS_DOMAIN_ID=0 pixi run ...`), takes precedence.
+export RMW_IMPLEMENTATION="${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}"
+export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-42}"
