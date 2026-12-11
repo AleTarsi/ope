@@ -21,6 +21,7 @@ def main(target_object: str, rgb_path: str, depth_path: str, output_dir: str, sh
     segm_model = SAM6D._init_segm_model(segment_model_name="sam3", target_objects=[target_object])
 
     camera_params = get_camera_params()
+    breakpoint()  # Debugging line, can be removed in production
     camera_info = {
         "camera_matrix": camera_params["camera_matrix"].tolist(),
         "dist_coeffs": camera_params["dist_coeffs"].tolist(),
@@ -57,7 +58,6 @@ def main(target_object: str, rgb_path: str, depth_path: str, output_dir: str, sh
     img_path = os.path.join(output_dir, f"{target_object}_segmentation.png")
     cv2.imwrite(img_path, segm_img)
     print(f"Saved masks {masks.shape} and visualization to {output_dir}")
-
     if show:
         cv2.imshow("Segmentation", segm_img)
         cv2.waitKey(0)
@@ -75,5 +75,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     os.makedirs(args.output, exist_ok=True)
     rgb_path = args.rgb or os.path.join(RGBD_DIR, args.target_object, "rgb.png")
+    print(f"RGB path: {rgb_path}")
     depth_path = args.depth or os.path.join(RGBD_DIR, args.target_object, "depth.png")
     main(args.target_object, rgb_path, depth_path, args.output, show=not args.no_show)

@@ -66,6 +66,7 @@ if __name__ == "__main__":
     parser.add_argument('--no_show', action='store_true', help="Do not open a window with the result")
 
     args = parser.parse_args()
+    breakpoint()  # Debugging line, can be removed in production
     rgb_path = args.rgb or os.path.join(RGBD_DIR, args.target_object, "rgb.png")
     depth_path = args.depth or os.path.join(RGBD_DIR, args.target_object, "depth.png")
     sys.exit(main(args.target_object, rgb_path, depth_path, args.output, show=not args.no_show))
